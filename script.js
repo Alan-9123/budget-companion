@@ -133,6 +133,21 @@ if (new URLSearchParams(window.location.search).has("set-sparkfox-low-stats")) {
   window.history.replaceState({}, "", window.location.pathname);
 }
 
+if (new URLSearchParams(window.location.search).has("set-goal-85")) {
+  state.goal = { ...state.goal, target: 100 };
+  state.transactions = [{
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    name: "Starting savings",
+    amount: 85,
+    type: "in",
+    date: today()
+  }];
+  state.lastSaveDate = today();
+  state.coinProgress = 5;
+  saveState();
+  window.history.replaceState({}, "", window.location.pathname);
+}
+
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
