@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><linearGradient id="egg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#e6e3ff"/></linearGradient></defs>
+  <ellipse cx="128" cy="225" rx="58" ry="13" fill="#5e6b9b" opacity=".18"/>
+  <path d="M128 23c-38 0-69 50-69 111s31 91 69 91 69-30 69-91S166 23 128 23Z" fill="url(#egg)" stroke="#5b638e" stroke-width="7"/>
+  <path d="M83 86c17-27 40-41 68-41" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="10" opacity=".85"/>
+  <path d="m107 121 16 16-11 24 17 15 12-25 20 12 8-23-19-8 4-23-25-1-5 20Z" fill="#ffd45b" stroke="#d79c41" stroke-width="5" stroke-linejoin="round"/>
+</svg>

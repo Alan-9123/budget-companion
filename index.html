@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#27372e" />
+    <title>Budget Companion</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Budget Companion home">
+          <span class="brand-ball" aria-hidden="true"><i></i></span>
+          <span>
+            <strong>Budget Companion</strong>
+            <small>personal budget record</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="save-note"><span class="live-dot"></span> Saved on this device</span>
+          <button class="icon-button" id="reset-button" type="button" title="Reset this budget"><span>Reset</span></button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="welcome-row">
+          <div>
+            <h1>Track spending and care for a companion.</h1>
+            <p class="lede">Record money in and out, then use free Pet Coins to care for a companion as your savings goal progresses.</p>
+          </div>
+          <div class="streak-card">
+            <div class="streak-icon" aria-hidden="true">S</div>
+            <div>
+              <span class="tiny-label">Daily streak</span>
+              <strong id="streak-value">0 days</strong>
+              <span class="muted" id="streak-copy">Log your first save to begin</span>
+              <button class="bonus-button" id="claim-bonus" type="button">Claim daily bonus</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Savings overview">
+          <article class="stat-card balance-card">
+            <div class="stat-heading"><span>Current balance</span><span class="stat-icon coin">$</span></div>
+            <strong id="balance-value">$0.00</strong>
+            <div class="mini-progress"><span id="balance-progress"></span></div>
+            <span class="stat-foot" id="balance-progress-copy">Set a goal to see your progress</span>
+          </article>
+          <article class="stat-card target-card">
+            <div class="stat-heading"><span>Goal target</span><span class="stat-icon target">Target</span></div>
+            <strong id="target-value">$100.00</strong>
+            <span class="stat-foot" id="deadline-copy">Deadline not set</span>
+          </article>
+          <article class="stat-card remaining-card">
+            <div class="stat-heading"><span>Still to save</span><span class="stat-icon arrow">Left</span></div>
+            <strong id="remaining-value">$100.00</strong>
+            <span class="stat-foot" id="remaining-copy">The amount saved is shown here.</span>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel pet-panel" id="companion-panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="pet-heading">Sparkfox is helping you monitor the goal.</h2>
+              </div>
+              <span class="status-pill" id="pet-status">Doing well</span>
+            </div>
+
+            <div class="pet-scene" id="pet-scene">
+              <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+              <div class="spark spark-one" aria-hidden="true"></div><div class="spark spark-two" aria-hidden="true"></div><div class="spark spark-three" aria-hidden="true"></div>
+              <div class="rain-overlay" id="rain-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="scene-alert hunger-alert" id="hunger-alert" role="status" aria-live="polite">
+                <span class="tummy-icon" aria-hidden="true"></span><span id="hunger-alert-copy">Grrr... tummy is rumbling.</span>
+              </div>
+              <div class="scene-alert joy-alert" id="joy-alert" role="status" aria-live="polite">
+                <span class="weather-mark" aria-hidden="true"></span><span id="joy-alert-copy">Rainy mood. Playtime would help.</span>
+              </div>
+              <div class="pet-shadow"></div>
+              <div class="pet-avatar egg" id="pet-avatar" role="button" tabindex="0" aria-label="Hatch your companion">
+                <img id="pet-art" class="pet-art" src="assets/sprites/egg.svg" alt="A companion egg" />
+              </div>
+                <div class="pet-nameplate"><strong id="pet-name">Sparkfox</strong><span id="pet-level">Level 1 - Starting companion</span></div>
+              <div class="hatch-prompt" id="hatch-prompt">Click the egg to hatch it. Progress: 0 / 3.</div>
+              <div class="care-animation" id="care-animation" aria-hidden="true"><img id="care-animation-art" src="assets/sprites/berry.svg" alt="" /></div>
+            </div>
+
+            <div class="evolution-row">
+              <div class="evolution-copy"><span class="tiny-label">Savings progress</span><strong id="evolution-copy">Starting companion</strong></div>
+              <div class="evolution-track"><span id="evolution-progress"></span><i></i><i></i><i></i></div>
+              <span class="evolution-percent" id="evolution-percent">0%</span>
+            </div>
+
+            <div class="health-block">
+              <div class="bar-label"><span>Health</span><strong id="health-value">100%</strong></div>
+              <div class="health-bar"><span id="health-progress"></span></div>
+              <div class="care-stats">
+                <span>Hunger <b id="hunger-value">80%</b></span>
+                <span>Joy <b id="joy-value">80%</b></span>
+                <span>Bad days <b id="bad-days-value">0 / 5</b></span>
+              </div>
+              <div class="care-warning" id="care-warning" role="alert" aria-live="polite">
+                <span class="warning-mark" aria-hidden="true">!</span><span id="care-warning-copy">Warning: one more bad day could make your companion faint.</span>
+              </div>
+            </div>
+
+            <div class="collection-wrap">
+              <div class="bar-label"><span>Team collection</span><span class="muted" id="team-count">1 / 5 unlocked</span></div>
+              <div class="team-list" id="team-list"></div>
+              <p class="team-hint" id="team-hint"></p>
+            </div>
+          </article>
+
+          <div class="side-stack">
+            <article class="panel goal-panel">
+              <div class="panel-header compact">
+                <div><h2>Set your savings goal</h2></div>
+                <span class="panel-badge">01</span>
+              </div>
+              <form id="goal-form" class="goal-form">
+                <label>What are you saving for?
+                  <input id="goal-name" type="text" maxlength="32" placeholder="New headphones" />
+                </label>
+                <div class="form-row">
+                  <label>Target amount
+                    <div class="money-input"><span>$</span><input id="goal-target" type="number" min="1" step="0.01" inputmode="decimal" required /></div>
+                  </label>
+                  <label>Deadline
+                    <input id="goal-deadline" type="date" required />
+                  </label>
+                </div>
+                <button class="primary-button" type="submit">Update goal</button>
+              </form>
+            </article>
+
+            <article class="panel log-panel">
+              <div class="panel-header compact">
+                <div><h2>Record a transaction</h2></div>
+                <span class="panel-badge coral">02</span>
+              </div>
+              <form id="transaction-form" class="transaction-form">
+                <div class="type-toggle" role="group" aria-label="Transaction type">
+                  <button type="button" class="type-button active" data-type="in">Money in</button>
+                  <button type="button" class="type-button" data-type="out">Money out</button>
+                </div>
+                <div class="form-row">
+                  <label>What happened?
+                    <input id="transaction-name" type="text" maxlength="40" placeholder="Allowance" required />
+                  </label>
+                  <label>Amount
+                    <div class="money-input"><span>$</span><input id="transaction-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required /></div>
+                  </label>
+                </div>
+                <button class="secondary-button" id="transaction-submit" type="submit">Add money</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel shop-panel">
+            <div class="panel-header">
+              <div><h2>Care items</h2></div>
+              <span class="shop-currency"><span class="coin-mark" aria-hidden="true"></span><span id="shop-coins">0</span> Pet Coins</span>
+            </div>
+            <p class="panel-intro">Earn free Pet Coins by saving. Care items use Pet Coins, so your real savings balance never goes down.</p>
+            <div class="shop-items">
+              <button class="shop-item" data-care="food" type="button">
+                <span class="shop-icon food"><img class="shop-sprite" src="assets/sprites/berry.svg" alt="" /></span><span><strong>Berry snack</strong><small>+35 hunger - 3 Pet Coins</small></span><b>3 coins</b>
+              </button>
+              <button class="shop-item" data-care="toy" type="button">
+                <span class="shop-icon toy"><img class="shop-sprite" src="assets/sprites/toy.svg" alt="" /></span><span><strong>Favorite toy</strong><small>+35 joy - 5 Pet Coins</small></span><b>5 coins</b>
+              </button>
+              <button class="shop-item" data-care="potion" type="button">
+                <span class="shop-icon potion"><img class="shop-sprite" src="assets/sprites/potion.svg" alt="" /></span><span><strong>Health potion</strong><small>+25 health - 10 Pet Coins</small></span><b>10 coins</b>
+              </button>
+            </div>
+            <div class="milestone-note"><span class="milestone-mark" aria-hidden="true"></span><span><strong id="milestone-title">Next unlock at $10 saved</strong><br /><small id="milestone-copy">A new creature is waiting for your team.</small></span></div>
+          </article>
+
+          <article class="panel history-panel">
+            <div class="panel-header">
+              <div><h2>Recent activity</h2></div>
+              <span class="panel-badge purple" id="activity-count">0</span>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </article>
+        </section>
+
+        <footer class="footer-note"><span class="footer-ball"></span> Your progress is saved automatically in this browser.</footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
